@@ -1,3 +1,6 @@
+'use client'
+
+import { useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 import type { OverlayPlayer, OverlayState } from '@/lib/overlay'
 import { flagImageUrl } from '@/lib/constants/flags'
 
@@ -33,6 +36,30 @@ const box = (x: readonly [number, number]) => ({
   alignItems: 'center',
 })
 
+// Text that shrinks to fit its slot instead of being cut: names are shown whole, and a long tag
+// or round just gets smaller (organizers shorten it if it gets too small). Children size in em,
+// relative to `size`, so a whole group (bracket, name, tag) shrinks together.
+function Fit({ size, style, children }: { size: number; style?: CSSProperties; children: ReactNode }) {
+  const outer = useRef<HTMLDivElement>(null)
+  const inner = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const fit = () => {
+      const o = outer.current, i = inner.current
+      if (!o || !i) return
+      i.style.fontSize = `${size}px`
+      i.style.fontSize = `${size * Math.min(1, o.clientWidth / i.scrollWidth)}px`
+    }
+    fit()
+    // The web font can arrive after the first layout (OBS loads the page cold): measure again.
+    document.fonts?.ready.then(fit)
+  })
+  return (
+    <div ref={outer} style={{ flex: 1, minWidth: 0, display: 'flex', justifyContent: style?.flexDirection === 'row-reverse' ? 'flex-end' : 'flex-start', overflow: 'hidden' }}>
+      <div ref={inner} style={{ display: 'flex', alignItems: 'center', whiteSpace: 'pre', flexShrink: 0, ...style }}>{children}</div>
+    </div>
+  )
+}
+
 function Side({ p, left, s }: { p: OverlayPlayer; left: boolean; s: OverlayState }) {
   const pick = (x: readonly [number, number]) => (left ? x : mirror(x))
   const country = s.showFlags && p.country
@@ -46,21 +73,18 @@ function Side({ p, left, s }: { p: OverlayPlayer; left: boolean; s: OverlayState
           background: s.plate,
           clipPath: left ? BEVEL_L : BEVEL_R,
           borderBottom: `3px solid ${s.accent}`,
-          // Names hug the score side, as on broadcast overlays.
-          flexDirection: left ? 'row-reverse' : 'row',
-          justifyContent: 'flex-start',
-          gap: 10,
           padding: '0 18px',
           color: s.text,
         }}
       >
-        {p.bracket && <span style={{ fontSize: 18, fontWeight: 800, color: s.accent, flexShrink: 0 }}>[{p.bracket}]</span>}
-        <span style={{ fontSize: 30, fontWeight: 800, letterSpacing: 0.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 }}>
-          {p.name}
-        </span>
-        {s.showTags && p.tag && (
-          <span style={{ color: s.accent, fontSize: 22, fontWeight: 700, letterSpacing: 1.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', flexShrink: 0, maxWidth: '45%' }}>{p.tag}</span>
-        )}
+        {/* Names hug the score side, as on broadcast overlays. */}
+        <Fit size={30} style={{ flexDirection: left ? 'row-reverse' : 'row', gap: '0.33em' }}>
+          {p.bracket && <span style={{ fontSize: '0.6em', fontWeight: 800, color: s.accent }}>[{p.bracket}]</span>}
+          <span style={{ fontWeight: 800, letterSpacing: '0.017em' }}>{p.name}</span>
+          {s.showTags && p.tag && (
+            <span style={{ color: s.accent, fontSize: '0.73em', fontWeight: 700, letterSpacing: '0.07em' }}>{p.tag}</span>
+          )}
+        </Fit>
       </div>
 
       {country && (
@@ -100,17 +124,12 @@ export function Scoreboard({ state }: { state: OverlayState }) {
             borderBottom: `2px solid ${state.accent}`,
             display: 'flex',
             alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: 15,
             fontWeight: 800,
-            letterSpacing: 1.5,
             textTransform: 'uppercase',
             padding: '0 12px',
           }}
         >
-          {/* Only the round shrinks: the format (FT2) always stays readable. */}
-          <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 }}>{state.round}</span>
-          {state.format && <span style={{ whiteSpace: 'pre', flexShrink: 0 }}>{state.round ? ` · ${state.format}` : state.format}</span>}
+          <Fit size={15} style={{ margin: '0 auto', letterSpacing: '0.1em' }}>{label}</Fit>
         </div>
       )}
     </div>
