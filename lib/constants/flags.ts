@@ -36,3 +36,12 @@ export function countryFlag(name: string | null | undefined): string {
   const iso = NAME_TO_ISO2[name.trim()]
   return iso ? iso2ToEmoji(iso) : ''
 }
+
+/** Every country we know, one entry per code (alias names like Czechia dropped), by name. */
+export const COUNTRIES: { name: string; code: string }[] = Object.entries(NAME_TO_ISO2)
+  .filter(([, code], i, all) => all.findIndex(([, c]) => c === code) === i)
+  .map(([name, code]) => ({ name, code }))
+  .sort((a, b) => a.name.localeCompare(b.name))
+
+// Flag as an image, for places emoji flags don't render (OBS and Windows show the two letters).
+export const flagImageUrl = (code: string) => `https://flagcdn.com/w80/${code.toLowerCase()}.png`
