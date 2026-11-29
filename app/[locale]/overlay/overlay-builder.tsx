@@ -240,7 +240,8 @@ export function OverlayBuilder() {
   )
 }
 
-// The real 1920x1080 overlay, scaled to the column width, over a game-like backdrop.
+// The real 1920x1080 overlay, scaled to the column width, over a 1080p SF6 training stage capture
+// (public/overlay/preview.webp) so organizers see exactly where it lands on the game HUD.
 function Preview({ state }: { state: OverlayState }) {
   const box = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0.4)
@@ -254,34 +255,15 @@ function Preview({ state }: { state: OverlayState }) {
   return (
     <div
       ref={box}
-      className="relative w-full aspect-video overflow-hidden border border-zinc-800 bg-gradient-to-b from-zinc-700 via-zinc-800 to-zinc-950"
+      className="relative w-full aspect-video overflow-hidden border border-zinc-800 bg-zinc-800"
     >
       <div style={{ transform: `scale(${scale})`, transformOrigin: 'top left', position: 'absolute', inset: 0 }}>
-        <GameHud />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/overlay/preview.webp" alt="" width={1920} height={1080} style={{ position: 'absolute', top: 0, left: 0, width: 1920, height: 1080, maxWidth: 'none' }} />
         <div style={{ position: 'absolute', inset: 0 }}>
           <Scoreboard state={state} />
         </div>
       </div>
-    </div>
-  )
-}
-
-// Ghost of the SF6 HUD (portraits, health bars, timer, drive gauges) at its real 1080p spots, so
-// organizers see where the overlay lands. Shapes only, no game art.
-function GameHud() {
-  const ghost = 'rgba(255,255,255,0.13)'
-  const bar = (left: number, width: number, top: number, height: number, color = ghost) => (
-    <div style={{ position: 'absolute', left, top, width, height, background: color }} />
-  )
-  return (
-    <div style={{ position: 'absolute', inset: 0, width: 1920, height: 1080 }}>
-      {bar(0, 200, 0, 95)}
-      {bar(1720, 200, 0, 95)}
-      {bar(190, 680, 62, 35, 'rgba(225,29,72,0.35)')}
-      {bar(1050, 680, 62, 35, 'rgba(37,99,235,0.35)')}
-      {bar(912, 95, 45, 80)}
-      {bar(560, 330, 110, 22)}
-      {bar(1030, 330, 110, 22)}
     </div>
   )
 }
