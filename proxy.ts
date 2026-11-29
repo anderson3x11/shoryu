@@ -37,6 +37,8 @@ export function proxy(request: NextRequest) {
   }
 
   if (pathname.startsWith('/api/')) return NextResponse.next()
+  // OBS browser sources (overlay, graphics) have their own bare root layout outside [locale].
+  if (pathname.startsWith('/live/')) return NextResponse.next()
 
   if (!bare.startsWith('/player/')) {
     return rewrite()

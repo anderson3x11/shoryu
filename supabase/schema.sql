@@ -112,3 +112,13 @@ alter table pro_snapshot     enable row level security;
 alter table ranking_snapshot enable row level security;
 alter table usage_snapshot   enable row level security;
 alter table player_profiles  enable row level security;
+
+-- Tournament scoreboard overlays (/overlay). `key_hash` is the SHA-256 of the secret edit key the
+-- organizer keeps; the OBS source only needs the public id. RLS on, server (service role) only.
+create table if not exists overlays (
+  id         text primary key,
+  key_hash   text        not null,
+  state      jsonb       not null,
+  updated_at timestamptz not null default now()
+);
+alter table overlays enable row level security;
