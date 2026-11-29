@@ -59,7 +59,7 @@ function Side({ p, left, s }: { p: OverlayPlayer; left: boolean; s: OverlayState
           {p.name}
         </span>
         {s.showTags && p.tag && (
-          <span style={{ color: s.accent, fontSize: 20, fontWeight: 700, whiteSpace: 'nowrap', flexShrink: 0 }}>{p.tag}</span>
+          <span style={{ color: s.accent, fontSize: 22, fontWeight: 700, letterSpacing: 1.5, whiteSpace: 'nowrap', flexShrink: 0 }}>{p.tag}</span>
         )}
       </div>
 
