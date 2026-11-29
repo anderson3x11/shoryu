@@ -7,6 +7,18 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.2.1",
+    title: "On Stream",
+    date: "2026-11-29",
+    items: [
+      "New stream scoreboard: set names, tags, flags or country codes, scores and the round, then add one link to OBS as a browser source. Scores update live from your control page",
+      "New Top 8 graphic maker: event details, the top 8 with their characters and flags, downloaded as a 1920x1080 image ready to post",
+      "Long names, tags and event titles shrink to fit instead of being cut",
+      "New Overlay menu in the top bar for the scoreboard and the Top 8 graphic",
+      "Country pickers now let you type a country's name or code",
+    ],
+  },
+  {
     version: "1.2.0.1",
     title: "Hotfix: Fresh Rivals",
     date: "2026-11-21",
