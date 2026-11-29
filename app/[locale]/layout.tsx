@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { NavSearch } from '@/components/nav-search'
 import { NavMenu } from '@/components/nav-menu'
+import { NavOverlay } from '@/components/nav-overlay'
 import { TournamentBanner } from '@/components/tournament-banner'
 import { SiteFooter } from '@/components/site-footer'
 import Script from 'next/script'
@@ -91,6 +92,7 @@ export default async function RootLayout({
             <Link href={href('/ranking')} className="text-base text-zinc-300 hover:text-zinc-100 transition-colors shrink-0 hidden lg:block">{t.nav.ranking}</Link>
             <Link href={href('/streetdle')} className="text-base text-zinc-300 hover:text-zinc-100 transition-colors shrink-0 hidden lg:block">{t.nav.streetdle}</Link>
             <Link href={href('/stats')} className="text-base text-zinc-300 hover:text-zinc-100 transition-colors shrink-0 hidden lg:block">{t.nav.stats}</Link>
+            <NavOverlay />
             <NavMenu />
             <LanguageSwitcher />
           </div>

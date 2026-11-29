@@ -5,7 +5,10 @@ import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
 import { useT, useHref } from '@/lib/i18n/context'
 
-const LINKS = ['pros', 'tournaments', 'ranking', 'streetdle', 'stats'] as const
+const LINKS = [
+  ['/pros', 'pros'], ['/tournaments', 'tournaments'], ['/ranking', 'ranking'], ['/streetdle', 'streetdle'], ['/stats', 'stats'],
+  ['/overlay', 'scoreboard'], ['/top8', 'top8'],
+] as const
 
 export function NavMenu() {
   const t = useT()
@@ -33,10 +36,10 @@ export function NavMenu() {
 
       {open && (
         <div className="absolute right-0 top-full mt-2 w-44 bg-zinc-900 border border-zinc-800 rounded-xl shadow-2xl z-50 overflow-hidden">
-          {LINKS.map((key) => (
+          {LINKS.map(([path, key]) => (
             <Link
               key={key}
-              href={href(`/${key}`)}
+              href={href(path)}
               onClick={() => setOpen(false)}
               className="block px-4 py-3 text-sm text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors"
             >

@@ -34,12 +34,6 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
           <Link href={href('/compare')} prefetch={false} className="text-xs text-zinc-400 hover:text-zinc-300 transition-colors">
             {dict.compare.button}
           </Link>
-          <Link href={href('/overlay')} prefetch={false} className="text-xs text-zinc-400 hover:text-zinc-300 transition-colors">
-            {dict.overlayPage.title}
-          </Link>
-          <Link href={href('/top8')} prefetch={false} className="text-xs text-zinc-400 hover:text-zinc-300 transition-colors">
-            {dict.top8Page.title}
-          </Link>
           <Link href={href('/faq')} prefetch={false} className="text-xs text-zinc-400 hover:text-zinc-300 transition-colors">
             {t.qa}
           </Link>

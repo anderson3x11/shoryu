@@ -14,6 +14,9 @@ export const DICT = {
       openMenu: 'Open menu',
       searchPlayer: 'Search player...',
       language: 'Language',
+      overlay: 'Overlay',
+      scoreboard: 'Scoreboard',
+      top8: 'Top 8 graphic',
     },
     footer: {
       notAffiliated: 'Not affiliated with Capcom',
@@ -500,6 +503,9 @@ export const DICT = {
       openMenu: 'メニューを開く',
       searchPlayer: 'プレイヤー検索...',
       language: '言語',
+      overlay: 'オーバーレイ',
+      scoreboard: 'スコアボード',
+      top8: 'トップ8画像',
     },
     footer: {
       notAffiliated: 'カプコンとは無関係の非公式サイトです',
@@ -986,6 +992,9 @@ export const DICT = {
       openMenu: 'Abrir menu',
       searchPlayer: 'Buscar jogador...',
       language: 'Idioma',
+      overlay: 'Overlay',
+      scoreboard: 'Placar',
+      top8: 'Arte do Top 8',
     },
     footer: {
       notAffiliated: 'Site não oficial, sem vínculo com a Capcom',
