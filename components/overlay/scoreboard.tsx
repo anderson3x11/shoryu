@@ -59,7 +59,7 @@ function Side({ p, left, s }: { p: OverlayPlayer; left: boolean; s: OverlayState
           {p.name}
         </span>
         {s.showTags && p.tag && (
-          <span style={{ color: s.accent, fontSize: 22, fontWeight: 700, letterSpacing: 1.5, whiteSpace: 'nowrap', flexShrink: 0 }}>{p.tag}</span>
+          <span style={{ color: s.accent, fontSize: 22, fontWeight: 700, letterSpacing: 1.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', flexShrink: 0, maxWidth: '45%' }}>{p.tag}</span>
         )}
       </div>
 
@@ -105,11 +105,12 @@ export function Scoreboard({ state }: { state: OverlayState }) {
             fontWeight: 800,
             letterSpacing: 1.5,
             textTransform: 'uppercase',
-            whiteSpace: 'nowrap',
-            overflow: 'hidden',
+            padding: '0 12px',
           }}
         >
-          {label}
+          {/* Only the round shrinks: the format (FT2) always stays readable. */}
+          <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 }}>{state.round}</span>
+          {state.format && <span style={{ whiteSpace: 'pre', flexShrink: 0 }}>{state.round ? ` · ${state.format}` : state.format}</span>}
         </div>
       )}
     </div>
