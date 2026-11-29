@@ -109,8 +109,8 @@ export function Top8Builder() {
                 <span className="font-bebas text-3xl text-amber-400 leading-10 text-center">{PLACEMENTS[i]}</span>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <input aria-label={t.name} className={INPUT} value={p.name} maxLength={30} onChange={(e) => setPlayer(i, { name: e.target.value })} />
-                  <Picker grid label={t.character} allLabel={t.noCharacter} value={p.char} options={charOptions} onChange={(v) => setPlayer(i, { char: v })} />
-                  <Picker label={t.country} allLabel={t.noCountry} value={p.country} options={countryOptions} onChange={(v) => setPlayer(i, { country: v })} />
+                  <Picker grid searchable searchPlaceholder={t.search} label={t.character} allLabel={t.noCharacter} value={p.char} options={charOptions} onChange={(v) => setPlayer(i, { char: v })} />
+                  <Picker searchable searchPlaceholder={t.search} label={t.country} allLabel={t.noCountry} value={p.country} options={countryOptions} onChange={(v) => setPlayer(i, { country: v })} />
                 </div>
               </div>
             ))}

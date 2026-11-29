@@ -23,6 +23,17 @@ function readHash(): Link | null {
 const INPUT = 'w-full rounded-none border border-zinc-700 bg-zinc-900 px-3 h-10 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-amber-400 focus:outline-none'
 const BUTTON = 'inline-flex items-center justify-center gap-1.5 rounded-none border border-zinc-700 bg-zinc-900 px-3 h-10 text-xs font-semibold uppercase tracking-wide text-zinc-300 hover:border-amber-400 hover:text-amber-400 transition-colors cursor-pointer disabled:opacity-50'
 
+// A labelled block of several buttons. Not a <label>: that would hand its whole text to the
+// first button as its accessible name.
+function Group({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div role="group" aria-label={label} className="space-y-1">
+      <span className="block text-[11px] uppercase tracking-wider text-zinc-500">{label}</span>
+      {children}
+    </div>
+  )
+}
+
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="block space-y-1">
@@ -132,17 +143,17 @@ export function OverlayBuilder() {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2 items-end">
           <Field label={t.country}>
-            <Picker label={t.country} allLabel={t.noCountry} value={p.country} options={countryOptions} onChange={(v) => setPlayer(side, { country: v })} />
+            <Picker searchable searchPlaceholder={t.searchCountry} label={t.country} allLabel={t.noCountry} value={p.country} options={countryOptions} onChange={(v) => setPlayer(side, { country: v })} />
           </Field>
-          <Field label={t.score}>
+          <Group label={t.score}>
             <div className="flex items-center gap-1">
               <button type="button" aria-label="-1" className={BUTTON} onClick={() => setPlayer(side, { score: Math.max(0, p.score - 1) })}><Minus size={14} /></button>
               <span className="w-12 text-center font-bebas text-3xl tabular-nums text-zinc-100">{p.score}</span>
               <button type="button" aria-label="+1" className={BUTTON} onClick={() => setPlayer(side, { score: Math.min(99, p.score + 1) })}><Plus size={14} /></button>
             </div>
-          </Field>
+          </Group>
         </div>
-        <Field label={t.bracket}>
+        <Group label={t.bracket}>
           <div className="flex gap-1">
             {(['', 'W', 'L'] as const).map((b) => (
               <button
@@ -155,7 +166,7 @@ export function OverlayBuilder() {
               </button>
             ))}
           </div>
-        </Field>
+        </Group>
       </Section>
     )
   }
@@ -194,6 +205,20 @@ export function OverlayBuilder() {
               </Field>
             ))}
           </div>
+          <Group label={t.countryStyle}>
+            <div className="flex gap-1">
+              {(['flag', 'code'] as const).map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  onClick={() => setState((s) => ({ ...s, countryStyle: v }))}
+                  className={cn(BUTTON, 'flex-1', state.countryStyle === v && 'border-amber-400 text-amber-400')}
+                >
+                  {v === 'flag' ? t.styleFlag : t.styleCode}
+                </button>
+              ))}
+            </div>
+          </Group>
           <div className="flex flex-wrap gap-4 text-sm text-zinc-300">
             {(['showFlags', 'showTags'] as const).map((k) => (
               <label key={k} className="flex items-center gap-2 cursor-pointer">

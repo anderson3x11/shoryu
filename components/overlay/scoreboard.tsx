@@ -20,7 +20,10 @@ const mirror = ([a, b]: readonly [number, number]) => [1920 - b, 1920 - a] as co
 const BEVEL_L = 'polygon(16px 0, 100% 0, 100% 100%, 0 100%, 0 16px)'
 const BEVEL_R = 'polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%)'
 
+// border-box everywhere: the OBS page has no CSS reset, and with the browser's content-box default
+// a plate's padding was added to its width (36px of overflow onto the flag box and the HUD icon).
 const box = (x: readonly [number, number]) => ({
+  boxSizing: 'border-box' as const,
   position: 'absolute' as const,
   top: G.top,
   left: x[0],
@@ -32,11 +35,14 @@ const box = (x: readonly [number, number]) => ({
 
 function Side({ p, left, s }: { p: OverlayPlayer; left: boolean; s: OverlayState }) {
   const pick = (x: readonly [number, number]) => (left ? x : mirror(x))
+  const country = s.showFlags && p.country
+  // Without a country the plate takes the flag box's room, so the name stays next to the score.
+  const plate = country ? G.plate : ([G.plate[0], G.flag[1]] as const)
   return (
     <>
       <div
         style={{
-          ...box(pick(G.plate)),
+          ...box(pick(plate)),
           background: s.plate,
           clipPath: left ? BEVEL_L : BEVEL_R,
           borderBottom: `3px solid ${s.accent}`,
@@ -57,10 +63,12 @@ function Side({ p, left, s }: { p: OverlayPlayer; left: boolean; s: OverlayState
         )}
       </div>
 
-      {s.showFlags && p.country && (
-        <div style={{ ...box(pick(G.flag)), background: s.plate, justifyContent: 'center' }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={flagImageUrl(p.country)} alt={p.country} style={{ width: 34, height: 'auto' }} />
+      {country && (
+        <div style={{ ...box(pick(G.flag)), background: s.plate, color: s.text, justifyContent: 'center', fontSize: 24, fontWeight: 800 }}>
+          {s.countryStyle === 'code'
+            ? p.country
+            // eslint-disable-next-line @next/next/no-img-element
+            : <img src={flagImageUrl(p.country)} alt={p.country} style={{ width: 34, height: 'auto' }} />}
         </div>
       )}
 
@@ -81,6 +89,7 @@ export function Scoreboard({ state }: { state: OverlayState }) {
       {label && (
         <div
           style={{
+            boxSizing: 'border-box',
             position: 'absolute',
             top: G.tab.top,
             left: 960 - G.tab.width / 2,

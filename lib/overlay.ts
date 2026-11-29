@@ -17,6 +17,7 @@ export interface OverlayState {
   format: string    // "FT2", "FT3"...
   showFlags: boolean
   showTags: boolean
+  countryStyle: 'flag' | 'code'  // flag image, or the two-letter code (JP, US) like broadcast overlays
   accent: string    // hex colors
   plate: string
   text: string
@@ -31,6 +32,7 @@ export const DEFAULT_OVERLAY: OverlayState = {
   format: 'FT2',
   showFlags: true,
   showTags: true,
+  countryStyle: 'flag',
   accent: '#fbbf24',
   plate: '#0a0a0b',
   text: '#fafafa',
@@ -64,6 +66,7 @@ export function sanitizeOverlay(v: unknown): OverlayState {
     format: str(o.format, 12, d.format),
     showFlags: typeof o.showFlags === 'boolean' ? o.showFlags : d.showFlags,
     showTags: typeof o.showTags === 'boolean' ? o.showTags : d.showTags,
+    countryStyle: o.countryStyle === 'code' ? 'code' : 'flag',
     accent: hex(o.accent, d.accent),
     plate: hex(o.plate, d.plate),
     text: hex(o.text, d.text),

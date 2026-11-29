@@ -14,16 +14,23 @@ export interface PickerOption {
 
 // Site-styled replacement for a native <select>: square button, dark panel, amber selection.
 // `grid` lays the options out as icon tiles (character portraits) instead of a list.
-export function Picker({ label, value, options, allLabel, onChange, grid = false, className }: {
+// `searchable` adds a filter box (matches the label or the value, accents ignored; Enter picks
+// the first match), for long lists like countries.
+const fold = (v: string) => v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+
+export function Picker({ label, value, options, allLabel, onChange, grid = false, searchable = false, searchPlaceholder, className }: {
   label: string                 // accessible name of the control
   value: string                 // '' = all
   options: PickerOption[]
   allLabel?: string             // when set, adds a first "all" option with value ''
   onChange: (value: string) => void
   grid?: boolean
+  searchable?: boolean
+  searchPlaceholder?: string
   className?: string
 }) {
   const [open, setOpen] = useState(false)
+  const [query, setQuery] = useState('')
   const ref = useRef<HTMLDivElement>(null)
 
   // Close on outside click and on Escape.
@@ -40,7 +47,9 @@ export function Picker({ label, value, options, allLabel, onChange, grid = false
   }, [open])
 
   const current = options.find((o) => o.value === value)
-  const pick = (v: string) => { onChange(v); setOpen(false) }
+  const pick = (v: string) => { onChange(v); setOpen(false); setQuery('') }
+  const q = fold(query.trim())
+  const shown = q ? options.filter((o) => fold(o.label).includes(q) || fold(o.value) === q) : options
 
   return (
     <div ref={ref} className={cn('relative', className)}>
@@ -49,7 +58,7 @@ export function Picker({ label, value, options, allLabel, onChange, grid = false
         aria-label={label}
         aria-haspopup="listbox"
         aria-expanded={open}
-        onClick={() => setOpen(!open)}
+        onClick={() => { setOpen(!open); setQuery('') }}
         className={cn(
           'flex w-full items-center gap-2 rounded-none border bg-zinc-900 px-3 h-10 text-sm transition-colors cursor-pointer',
           open ? 'border-amber-400' : 'border-zinc-700 hover:border-zinc-500',
@@ -71,6 +80,19 @@ export function Picker({ label, value, options, allLabel, onChange, grid = false
             grid ? 'w-[min(22rem,calc(100vw-2rem))] p-2' : 'w-full min-w-56 max-h-80 overflow-y-auto py-1',
           )}
         >
+          {searchable && (
+            <div className={cn('sticky top-0 z-10 bg-zinc-900', grid ? 'mb-2' : 'px-2 pb-1')}>
+              <input
+                autoFocus
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => { if (e.key === 'Enter' && shown[0]) { e.preventDefault(); pick(shown[0].value) } }}
+                placeholder={searchPlaceholder ?? label}
+                aria-label={searchPlaceholder ?? label}
+                className="w-full rounded-none border border-zinc-700 bg-zinc-950 px-2 h-8 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-amber-400 focus:outline-none"
+              />
+            </div>
+          )}
           {allLabel && (
             <button
               type="button"
@@ -89,7 +111,7 @@ export function Picker({ label, value, options, allLabel, onChange, grid = false
           )}
           {grid ? (
             <div className="grid grid-cols-5 sm:grid-cols-6 gap-1.5">
-              {options.map((o) => (
+              {shown.map((o) => (
                 <button
                   key={o.value}
                   type="button"
@@ -113,7 +135,7 @@ export function Picker({ label, value, options, allLabel, onChange, grid = false
               ))}
             </div>
           ) : (
-            options.map((o) => (
+            shown.map((o) => (
               <button
                 key={o.value}
                 type="button"
