@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { rateLimit } from '@/lib/rate-limit'
 import { decodeTop8, PLACEMENTS, type Top8Player, type Top8State } from '@/lib/top8'
 import { flagImageUrl } from '@/lib/constants/flags'
+import FOCUS from '@/lib/data/art-focus.json'
 
 // The Top 8 graphic as a 1920x1080 PNG, rendered from the state in ?d= (see lib/top8.ts).
 // The same URL is the builder's preview and, with &download=1, the file to save.
@@ -52,6 +53,22 @@ function luminance(hex: string): number {
 }
 const ink = (bg: string) => (luminance(bg) > 0.55 ? '#0a0a0b' : '#fafafa')
 
+// Frames the character (from scripts/art-focus.ts) instead of the whole art: centered on its body,
+// its height filling the card, but no wider than the card plus a little (limbs may bleed off).
+// The arts are transparent, so any uncovered edge just shows the card's background.
+function frame(slug: string, w: number, h: number) {
+  const f = (FOCUS as Record<string, { w: number; h: number; box: number[]; cx: number }>)[slug] ?? { w: 1000, h: 1000, box: [0, 0, 1, 1], cx: 0.5 }
+  const [x0, y0, x1, y1] = f.box
+  const scale = Math.min((h * 0.94) / ((y1 - y0) * f.h), (w * 1.1) / ((x1 - x0) * f.w))
+  return {
+    width: f.w * scale,
+    height: f.h * scale,
+    left: w / 2 - f.cx * f.w * scale,
+    // A wide pose ends up shorter than the card: center it vertically rather than leave the bottom empty.
+    top: Math.max(h * 0.03, (h - (y1 - y0) * f.h * scale) / 2) - y0 * f.h * scale,
+  }
+}
+
 function Card({ p, place, src, w, h, big, s }: {
   p: Top8Player; place: number; src: string | null; w: number; h: number; big: boolean; s: Top8State
 }) {
@@ -63,7 +80,7 @@ function Card({ p, place, src, w, h, big, s }: {
     <div style={{ position: 'relative', display: 'flex', width: w, height: h, overflow: 'hidden', background: '#18181b', borderBottom: `6px solid ${s.accent}` }}>
       {src && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt="" width={w} height={h} style={{ position: 'absolute', top: 0, left: 0, width: w, height: h, objectFit: 'cover', objectPosition: 'top' }} />
+        <img src={src} alt="" style={{ position: 'absolute', ...frame(p.char, w, h) }} />
       )}
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: h * 0.55, display: 'flex', backgroundImage: 'linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.9))' }} />
       <div style={{ position: 'absolute', top: 0, left: 0, display: 'flex', padding: big ? '10px 26px' : '6px 16px', background: s.accent, color: ink(s.accent), fontSize: big ? 96 : 52, lineHeight: 1 }}>
