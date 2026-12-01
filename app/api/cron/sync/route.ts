@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { getRanking, getPlayerProfileResult, getUsageRate } from '@/lib/buckler/client'
+import { alert, checkCookie, getSessionCookie } from '@/lib/buckler/auth'
 import { supabase } from '@/lib/supabase/client'
 import { saveProSnapshot, saveRankingSnapshot, saveUsageSnapshot, pruneSnapshots, type ProSnapshotEntry } from '@/lib/supabase/snapshots'
 import { prunePlayerProfiles } from '@/lib/supabase/player-cache'
@@ -21,6 +22,21 @@ export async function GET(request: Request) {
   }
 
   const result: Record<string, unknown> = {}
+
+  // --- Session cookie: warn on Discord before it expires (this runs every 12h, so a 36h
+  // threshold always gives at least a day's notice) and as soon as it's dead. ---
+  const ADMIN = 'https://shoryu.site/admin/cookie'
+  const cookie = await getSessionCookie()
+  const session = cookie ? await checkCookie(cookie) : { valid: false, expiresAt: null }
+  if (!session.valid) {
+    await alert(`Shoryu: the Buckler cookie is dead, the site can't fetch player data. Paste a new one: ${ADMIN}`)
+    return NextResponse.json({ error: 'Buckler cookie invalid' }, { status: 503 })
+  }
+  if (session.expiresAt) {
+    const hours = Math.round((new Date(session.expiresAt).getTime() - Date.now()) / 3_600_000)
+    if (hours <= 36) await alert(`Shoryu: the Buckler cookie expires in ${hours} h. Paste a new one: ${ADMIN}`)
+    result.cookieHoursLeft = hours
+  }
 
   // --- Master ranking: one fetch feeds both the legend snapshot and the ranking list. ---
   const rankingEntries: BucklerRankingEntry[] = []

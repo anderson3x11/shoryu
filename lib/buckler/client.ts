@@ -87,7 +87,7 @@ export class BucklerNotFoundError extends Error {
 let buildIdPromise: Promise<string> | null = null
 
 async function scrapeBuildId(): Promise<string> {
-  const cookie = getSessionCookie()
+  const cookie = await getSessionCookie()
   const headers: Record<string, string> = {
     'User-Agent': UA,
     Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
@@ -140,7 +140,7 @@ function dataUrl(buildId: string, path: string): string {
 // doesn't exist does NOT throw as "unavailable" — Buckler answers a bad id with HTTP 400, which
 // we surface as BucklerNotFoundError so callers can tell "no such record" from "source down".
 async function fetchPageDataOrThrow<T = unknown>(path: string, revalidate = 60): Promise<T> {
-  const cookie = getSessionCookie()
+  const cookie = await getSessionCookie()
   if (!cookie) {
     console.warn('[buckler] No session cookie — set BUCKLER_COOKIE in .env.local')
     throw new BucklerUnavailableError('No session cookie')
@@ -308,7 +308,7 @@ export async function getRankingResult(page = 1): Promise<RankingResult> {
 }
 
 async function fetchBucklerJson<T = unknown>(path: string, revalidate = 3600): Promise<T | null> {
-  const cookie = getSessionCookie()
+  const cookie = await getSessionCookie()
   if (!cookie) {
     console.warn('[buckler] No session cookie — set BUCKLER_COOKIE in .env.local')
     return null
@@ -364,7 +364,7 @@ export const PLAY_ACT_MODES = {
 export type PlayActModeId = keyof typeof PLAY_ACT_MODES
 
 async function fetchPlayAct<T>(action: string, body: Record<string, unknown>): Promise<T> {
-  const cookie = getSessionCookie()
+  const cookie = await getSessionCookie()
   if (!cookie) {
     console.warn('[buckler] No session cookie — set BUCKLER_COOKIE in .env.local')
     throw new BucklerUnavailableError('No session cookie')
