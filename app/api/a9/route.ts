@@ -2,7 +2,8 @@ import { createHash, timingSafeEqual } from 'node:crypto'
 import { rateLimit } from '@/lib/rate-limit'
 import { checkCookie, getSessionCookie, saveSessionCookie } from '@/lib/buckler/auth'
 
-// Buckler session cookie admin (/admin/cookie). Guarded by CRON_SECRET, sent as a Bearer token.
+// Buckler session cookie admin (page /a9, deliberately vague). Guarded by CRON_SECRET, sent as a
+// Bearer token.
 function authorized(req: Request): boolean {
   const secret = process.env.CRON_SECRET
   if (!secret) return false

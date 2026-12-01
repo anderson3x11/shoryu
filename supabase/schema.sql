@@ -124,7 +124,7 @@ create table if not exists overlays (
 alter table overlays enable row level security;
 
 -- Small key/value settings edited at runtime. Holds the Buckler session cookie pasted on
--- /admin/cookie (key 'buckler_cookie'), so swapping it needs no redeploy. Server only.
+-- /a9 (key 'buckler_cookie'), so swapping it needs no redeploy. Server only.
 create table if not exists app_settings (
   key        text primary key,
   value      text        not null,

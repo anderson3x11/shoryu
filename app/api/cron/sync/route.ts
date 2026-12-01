@@ -25,7 +25,7 @@ export async function GET(request: Request) {
 
   // --- Session cookie: warn on Discord before it expires (this runs every 12h, so a 36h
   // threshold always gives at least a day's notice) and as soon as it's dead. ---
-  const ADMIN = 'https://shoryu.site/admin/cookie'
+  const ADMIN = 'https://shoryu.site/a9'
   const cookie = await getSessionCookie()
   const session = cookie ? await checkCookie(cookie) : { valid: false, expiresAt: null }
   if (!session.valid) {

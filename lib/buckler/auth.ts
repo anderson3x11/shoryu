@@ -6,7 +6,7 @@
 // 1. Log in at https://www.streetfighter.com/6/buckler
 // 2. Open DevTools → Application → Cookies → www.streetfighter.com
 // 3. Copy the `buckler_id` cookie value
-// 4. Paste it on /admin/cookie (stored in Supabase `app_settings`, no redeploy needed).
+// 4. Paste it on /a9 (the cookie admin page) (stored in Supabase `app_settings`, no redeploy needed).
 //    BUCKLER_COOKIE in the environment is only the fallback when the table has none.
 import { supabase } from '@/lib/supabase/client'
 
@@ -22,7 +22,7 @@ const normalize = (raw: string) => {
   return v ? `buckler_id=${v}` : null
 }
 
-/** The current session cookie: the one saved from /admin/cookie, else BUCKLER_COOKIE. */
+/** The current session cookie: the one saved from /a9, else BUCKLER_COOKIE. */
 export async function getSessionCookie(): Promise<string | null> {
   if (cached && Date.now() - cached.at < TTL_MS) return cached.cookie
   const { data } = await supabase.from('app_settings').select('value').eq('key', KEY).maybeSingle()
