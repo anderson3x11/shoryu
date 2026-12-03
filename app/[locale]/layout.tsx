@@ -90,7 +90,7 @@ export default async function RootLayout({
             <Link href={href('/pros')} className="text-base text-zinc-300 hover:text-zinc-100 transition-colors shrink-0 hidden lg:block">{t.nav.pros}</Link>
             <Link href={href('/tournaments')} className="text-base text-zinc-300 hover:text-zinc-100 transition-colors shrink-0 hidden lg:block">{t.nav.tournaments}</Link>
             <Link href={href('/ranking')} className="text-base text-zinc-300 hover:text-zinc-100 transition-colors shrink-0 hidden lg:block">{t.nav.ranking}</Link>
-            <Link href={href('/streetdle')} className="text-base text-zinc-300 hover:text-zinc-100 transition-colors shrink-0 hidden lg:block">{t.nav.streetdle}</Link>
+            <Link href={href('/shoryudle')} className="text-base text-zinc-300 hover:text-zinc-100 transition-colors shrink-0 hidden lg:block">{t.nav.streetdle}</Link>
             <Link href={href('/stats')} className="text-base text-zinc-300 hover:text-zinc-100 transition-colors shrink-0 hidden lg:block">{t.nav.stats}</Link>
             <NavOverlay />
             <NavMenu />

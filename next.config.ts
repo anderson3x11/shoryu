@@ -33,6 +33,13 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Streetdle was renamed Shoryudle (December 2026): keep old links and search results working.
+  async redirects() {
+    return [
+      { source: '/streetdle', destination: '/shoryudle', permanent: true },
+      { source: '/:locale(ja|pt-br)/streetdle', destination: '/:locale/shoryudle', permanent: true },
+    ]
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]
   },

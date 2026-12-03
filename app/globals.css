@@ -142,3 +142,10 @@
     @apply font-sans;
   }
 }
+/* Shoryudle: a guess's clue tiles flip in one after another (delay set inline per tile). */
+@keyframes shoryudle-flip {
+  from { transform: perspective(400px) rotateX(-90deg); opacity: 0; }
+  to   { transform: perspective(400px) rotateX(0); opacity: 1; }
+}
+.shoryudle-flip { animation: shoryudle-flip 420ms cubic-bezier(.2, .7, .3, 1) both; }
+@media (prefers-reduced-motion: reduce) { .shoryudle-flip { animation: none; } }
