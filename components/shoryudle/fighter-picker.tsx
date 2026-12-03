@@ -39,8 +39,8 @@ export function FighterPicker({ fighters, exclude, onPick, placeholder }: {
 
   return (
     <div className="relative">
-      <div className="relative bg-zinc-700 focus-within:bg-amber-400 transition-colors" style={{ clipPath: BEVEL }}>
-        <div className="relative m-[2px] flex items-center gap-3 bg-zinc-900 px-4" style={{ clipPath: BEVEL }}>
+      <div className="relative p-[2px] bg-zinc-700 focus-within:bg-amber-400 transition-colors" style={{ clipPath: BEVEL }}>
+        <div className="relative flex items-center gap-3 bg-zinc-900 px-4" style={{ clipPath: BEVEL }}>
           <Search className="w-5 h-5 shrink-0 text-zinc-500" aria-hidden />
           <input
             ref={input}
