@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/tournaments`,  priority: 0.8,  changeFrequency: 'weekly'  },
     { url: `${BASE}/stats`,         priority: 0.8,  changeFrequency: 'monthly' },
     { url: `${BASE}/pros`,         priority: 0.7,  changeFrequency: 'weekly'  },
-    { url: `${BASE}/streetdle`,    priority: 0.7,  changeFrequency: 'daily'   },
+    { url: `${BASE}/shoryudle`,    priority: 0.7,  changeFrequency: 'daily'   },
     { url: `${BASE}/guides`,       priority: 0.6,  changeFrequency: 'weekly'  },
     { url: `${BASE}/compare`,      priority: 0.5,  changeFrequency: 'monthly' },
     { url: `${BASE}/overlay`,      priority: 0.5,  changeFrequency: 'monthly' },

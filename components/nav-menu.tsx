@@ -6,7 +6,7 @@ import { Menu, X } from 'lucide-react'
 import { useT, useHref } from '@/lib/i18n/context'
 
 const LINKS = [
-  ['/pros', 'pros'], ['/tournaments', 'tournaments'], ['/ranking', 'ranking'], ['/streetdle', 'streetdle'], ['/stats', 'stats'],
+  ['/pros', 'pros'], ['/tournaments', 'tournaments'], ['/ranking', 'ranking'], ['/shoryudle', 'streetdle'], ['/stats', 'stats'],
   ['/overlay', 'scoreboard'], ['/top8', 'top8'],
 ] as const
 
