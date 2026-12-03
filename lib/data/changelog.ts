@@ -7,6 +7,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.3",
+    title: "Shoryudle",
+    date: "2026-12-03",
+    items: [
+      "Streetdle becomes Shoryudle, with a new look and four daily games",
+      "Classic: the same daily character as before, with clearer clue tiles and your past games kept",
+      "Splash Art: guess the fighter from a close-up of their art, which zooms out after every miss",
+      "Silhouette: guess whose special move it is, with clues that unlock as you miss",
+      "Frame Data: five moves, read their frame data and pick the right one",
+      "Share your result, follow your streaks and stats for each mode, and practice with random puzzles that don't count",
+      "The changelog is now available in Japanese and Portuguese",
+    ],
+  },
+  {
     version: "1.2.1",
     title: "On Stream",
     date: "2026-11-29",

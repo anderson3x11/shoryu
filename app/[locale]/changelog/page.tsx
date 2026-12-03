@@ -1,13 +1,19 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CHANGELOG } from '@/lib/data/changelog'
+import { CHANGELOG_I18N } from '@/lib/data/changelog-i18n'
 import { ChangelogSeen } from '@/components/changelog-seen'
+import { getDict } from '@/lib/i18n/dict'
+import { DEFAULT_LOCALE, HTML_LANG, isLocale, localeHref } from '@/lib/i18n/locales'
 
 export const metadata: Metadata = {
   title: 'Changelog',
 }
 
-export default function ChangelogPage() {
+export default async function ChangelogPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: raw } = await params
+  const locale = isLocale(raw) ? raw : DEFAULT_LOCALE
+  const tr = CHANGELOG_I18N[locale] ?? {}
   return (
     <div className="max-w-2xl mx-auto py-8 space-y-10">
       <ChangelogSeen />
@@ -17,14 +23,14 @@ export default function ChangelogPage() {
       </div>
 
       <div className="space-y-8">
-        {CHANGELOG.map((entry, i) => (
+        {CHANGELOG.map((e) => ({ ...e, ...tr[e.version] })).map((entry, i) => (
           <div key={entry.version} className="flex flex-col sm:flex-row gap-3 sm:gap-8">
             <div className="shrink-0 sm:w-32 flex sm:flex-col items-baseline sm:items-start gap-x-3">
               <p className={`font-bebas text-3xl leading-none tracking-wider ${i === 0 ? 'text-amber-400' : 'text-zinc-100'}`}>
                 v{entry.version}
               </p>
               <p className="text-xs text-zinc-500 sm:mt-1">
-                {new Date(entry.date).toLocaleDateString('en-US', {
+                {new Date(entry.date).toLocaleDateString(HTML_LANG[locale], {
                   year: 'numeric',
                   month: 'short',
                   day: 'numeric',
@@ -46,8 +52,8 @@ export default function ChangelogPage() {
       </div>
 
       <div className="pt-4 border-t border-zinc-800">
-        <Link href="/" className="text-sm text-zinc-400 hover:text-zinc-300 transition-colors">
-          ← Back
+        <Link href={localeHref(locale, '/')} className="text-sm text-zinc-400 hover:text-zinc-300 transition-colors">
+          ← {getDict(locale).about.back}
         </Link>
       </div>
     </div>
