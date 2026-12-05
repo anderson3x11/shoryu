@@ -7,6 +7,14 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.3.0.1",
+    title: "Hotfix: Match History",
+    date: "2026-12-05",
+    items: [
+      "Fixed the Recent Battles tab on player profiles, which showed an error instead of the match history",
+    ],
+  },
+  {
     version: "1.3",
     title: "Shoryudle",
     date: "2026-12-03",

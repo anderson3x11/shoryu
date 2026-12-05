@@ -5,6 +5,12 @@ type Translated = Record<string, { title: string; items: string[] }>
 /** Changelog translations, keyed by version. English lives in changelog.ts; a missing entry falls back to it. */
 export const CHANGELOG_I18N: Partial<Record<Locale, Translated>> = {
   ja: {
+    '1.3.0.1': {
+      title: '修正：対戦履歴',
+      items: [
+        'プレイヤープロフィールの「最近の対戦」タブで、対戦履歴の代わりにエラーが表示される問題を修正',
+      ],
+    },
     '1.3': {
       title: 'Shoryudle',
       items: [
@@ -185,6 +191,12 @@ export const CHANGELOG_I18N: Partial<Record<Locale, Translated>> = {
     },
   },
   'pt-br': {
+    '1.3.0.1': {
+      title: 'Correção: Histórico de Partidas',
+      items: [
+        'Corrigida a aba Partidas Recentes nos perfis, que mostrava um erro em vez do histórico de partidas',
+      ],
+    },
     '1.3': {
       title: 'Shoryudle',
       items: [
